@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Calculator 🔢</h1>
+
+<form method="POST">
+    <input type="number" name="num1" required><br><br>
+    <input type="number" name="num2" required><br><br>
+    <button type="submit">Add</button>
+</form>
+
+{% if result is not none %}
+    <h2>Result: {{ result }}</h2>
+{% endif %}
+
+<br>
+<a href="/dashboard"><button>Back</button></a>
+
+</body>
+</html>
