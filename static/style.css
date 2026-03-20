@@ -28,3 +28,27 @@ button:hover {
 .container {
     margin-top: 100px;
 }
+
+.error {
+  color: red;
+  background: #ffe6e6;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.success {
+  color: green;
+  background: #e6ffe6;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+button {
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background-color: #333;
+  color: white;
+}

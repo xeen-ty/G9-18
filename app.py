@@ -1,9 +1,10 @@
 from flask import Flask, render_template, request, redirect, session
 import sqlite3
 import os
+from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
-app.secret_key = "g9secretkey"
+app.secret_key = os.environ.get("SECRET_KEY", "g9secretkey")
 
 # Create database
 def init_db():
@@ -43,11 +44,19 @@ def signup():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    error = None
-
     if request.method == 'POST':
         username = request.form['username']
         password = request.form['password']
+
+        user = User.query.filter_by(username=username).first()
+
+        if user and check_password_hash(user.password, password):
+            return redirect(url_for('dashboard'))
+        else:
+            flash("Invalid username or password", "error")
+            return redirect(url_for('login'))
+
+    return render_template('login.html')
 
         conn = sqlite3.connect('users.db')
         c = conn.cursor()
